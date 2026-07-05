@@ -30,48 +30,6 @@ geliştirilen FastAPI + React dashboard uygulaması.
 
 Gereksinimler: Python 3.11+ ve Node.js 20+.
 
-### Backend
-
-```bash
-python3 -m venv .venv
-source .venv/bin/activate
-pip install -r backend/requirements.txt
-uvicorn app.main:app --reload --app-dir backend
-```
-
-- API: http://localhost:8000
-- Swagger: http://localhost:8000/docs
-
-### Frontend
-
-Yeni bir terminalde:
-
-```bash
-cd frontend
-npm install
-npm run dev
-```
-
-Arayüz: http://localhost:5173
-
-## Yapılandırma
-
-Varsayılan veri modu `live` değeridir. İnternetsiz arayüz geliştirme için:
-
-```bash
-MARKET_DATA_MODE=demo uvicorn app.main:app --reload --app-dir backend
-```
-
-Yerel değişkenler `.env` dosyasında tutulabilir. `.env` ve çalışma sırasında üretilen
-snapshot dosyaları Git tarafından takip edilmez.
-
-## Mimari
-
-Backend; route, service, provider ve repository katmanlarına ayrılmıştır. Frontend;
-page, component, hook, service, store ve route katmanlarını kullanır.
-
-Ayrıntılı açıklama için [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) dosyasına bakın.
-
 ## Veri notları
 
 TradingView ve Yahoo endpoint'leri geliştirme amaçlı adaptörlerdir. Uygulama ticari
