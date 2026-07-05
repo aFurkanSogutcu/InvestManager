@@ -1,0 +1,4 @@
+import { useState } from 'react'
+import { Button, Card, CardContent, Stack, Typography } from '@mui/material'
+import { profileStore, type ProfileList } from '../store/profile'
+export function ProfilePage(){const [fav,setFav]=useState(profileStore.read('favorites')),[owned,setOwned]=useState(profileStore.read('owned'));const table=(title:string,items:string[],key:ProfileList)=><Card sx={{mb:3}}><CardContent><Typography variant="h6">{title}</Typography>{items.length?items.map(x=><Stack key={x} direction="row" justifyContent="space-between" py={1}><b>{x}</b><Button onClick={()=>key==='favorites'?setFav(profileStore.toggle(key,x)):setOwned(profileStore.toggle(key,x))}>Kaldır</Button></Stack>):<Typography color="text.secondary" mt={2}>Henüz kayıt yok.</Typography>}</CardContent></Card>;return <><Typography variant="h4" mb={3}>Profilim</Typography>{table('Favorilerim',fav,'favorites')}{table('Sahip olduklarım',owned,'owned')}</>}

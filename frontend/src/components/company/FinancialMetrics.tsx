@@ -1,0 +1,2 @@
+import { Box, Card, CardContent, Typography } from '@mui/material'
+export function FinancialMetrics({cards}:{cards:[string,string][]}){return <Box className="financial-grid" sx={{display:'grid',gridTemplateColumns:'repeat(3,1fr)',gap:2}}>{cards.map(([label,value])=><Card key={label}><CardContent><Typography variant="body2" color="text.secondary">{label}</Typography><Typography variant="h6" mt={.7}>{value}</Typography></CardContent></Card>)}</Box>}
